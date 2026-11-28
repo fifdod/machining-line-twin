@@ -1,0 +1,64 @@
+{
+  "purpose": "acceptance-fixture",
+  "origin": "field",
+  "version": 2,
+  "records": [
+    {
+      "id": "out-1", "deviceId": "warehouse", "source": "模拟立库", "sequence": 1,
+      "workpieceId": "QA-CNC-01", "phase": "inventoryOut", "label": "原料出库",
+      "slot": "slot_2_1", "route": ["cnc"], "laneIndex": 0, "quality": "good",
+      "sourceTime": "2026-11-28T10:00:00+08:00", "receivedTime": "2026-11-28T10:00:00.120+08:00"
+    },
+    {
+      "id": "belt-1", "deviceId": "ring", "source": "模拟环线", "sequence": 1,
+      "workpieceId": "QA-CNC-01", "phase": "route", "label": "中道送往数控机床",
+      "to": "cnc", "laneIndex": 0, "quality": "good",
+      "sourceTime": "2026-11-28T10:00:01+08:00", "receivedTime": "2026-11-28T10:00:01.120+08:00"
+    },
+    {
+      "id": "arrive-1", "deviceId": "cnc", "source": "模拟数控采集器", "sequence": 100,
+      "workpieceId": "QA-CNC-01", "phase": "arrived", "label": "机门前已停稳", "quality": "good",
+      "sourceTime": "2026-11-28T10:00:02+08:00", "receivedTime": "2026-11-28T10:00:02.120+08:00"
+    },
+    {
+      "id": "read-1", "deviceId": "cnc", "source": "模拟数控采集器", "sequence": 101,
+      "workpieceId": "QA-CNC-01", "phase": "readConfirmed", "label": "工艺卡已确认", "quality": "good",
+      "sourceTime": "2026-11-28T10:00:03+08:00", "receivedTime": "2026-11-28T10:00:03.120+08:00"
+    },
+    {
+      "id": "load-1", "deviceId": "cnc", "source": "模拟数控采集器", "sequence": 102,
+      "workpieceId": "QA-CNC-01", "phase": "loadComplete", "label": "工件已入夹具", "quality": "good",
+      "sourceTime": "2026-11-28T10:00:04+08:00", "receivedTime": "2026-11-28T10:00:04.120+08:00"
+    },
+    {
+      "id": "bad-finish", "deviceId": "cnc", "source": "模拟数控采集器", "sequence": 103,
+      "workpieceId": "QA-CNC-01", "phase": "machiningDone", "label": "加工完成反馈（质量异常）", "quality": "bad",
+      "sourceTime": "2026-11-28T10:00:05+08:00", "receivedTime": "2026-11-28T10:00:05.120+08:00"
+    },
+    {
+      "id": "late-unload", "deviceId": "cnc", "source": "模拟数控采集器", "sequence": 99,
+      "workpieceId": "QA-CNC-01", "phase": "unloadComplete", "label": "迟到的下料反馈", "quality": "good",
+      "sourceTime": "2026-11-28T10:00:01.500+08:00", "receivedTime": "2026-11-28T10:00:06.120+08:00"
+    },
+    {
+      "id": "good-finish", "deviceId": "cnc", "source": "模拟数控采集器", "sequence": 104,
+      "workpieceId": "QA-CNC-01", "phase": "machiningDone", "label": "加工完成已确认", "quality": "good",
+      "sourceTime": "2026-11-28T10:00:10+08:00", "receivedTime": "2026-11-28T10:00:10.120+08:00"
+    },
+    {
+      "id": "unload-1", "deviceId": "cnc", "source": "模拟数控采集器", "sequence": 105,
+      "workpieceId": "QA-CNC-01", "phase": "unloadComplete", "label": "已下料回中道", "quality": "good",
+      "sourceTime": "2026-11-28T10:00:12+08:00", "receivedTime": "2026-11-28T10:00:12.120+08:00"
+    },
+    {
+      "id": "inspect-1", "deviceId": "brt", "source": "模拟终检", "sequence": 1,
+      "workpieceId": "QA-CNC-01", "phase": "inspectionResult", "label": "终检合格", "inspectionPass": true, "quality": "good",
+      "sourceTime": "2026-11-28T10:00:14+08:00", "receivedTime": "2026-11-28T10:00:14.120+08:00"
+    },
+    {
+      "id": "store-1", "deviceId": "warehouse", "source": "模拟立库", "sequence": 2,
+      "workpieceId": "QA-CNC-01", "phase": "inventoryIn", "label": "已放回原库位", "slot": "slot_2_1", "quality": "good",
+      "sourceTime": "2026-11-28T10:00:16+08:00", "receivedTime": "2026-11-28T10:00:16.120+08:00"
+    }
+  ]
+}
