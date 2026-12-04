@@ -6,22 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="数字孪生设备场景与传感器状态" />
     <title>数字孪生 · 设备总览</title>
-    <script type="module" crossorigin src="./assets/index-ouFBuJED.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-dY5q04kZ.css">
+    <script type="module" crossorigin src="./assets/index-YdurAxIo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CDW_QHhN.css">
   </head>
   <body>
-    <div id="app">
+    <div id="app" class="plant-console">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark">DT</span><div><strong>数字孪生</strong><small>设备总览与状态监测</small></div></div>
-        <div class="top-title"><h1>加工与检测工艺线</h1></div>
-        <div class="top-actions"><nav id="operator-modes" aria-label="运行模式"><button type="button" data-mode="demo" aria-pressed="true">离线演示</button><button type="button" data-mode="field" aria-pressed="false">现场实时</button><button type="button" data-mode="history" aria-pressed="false">历史回看</button></nav><button id="reset-view" class="ghost" type="button">重置取景</button><button id="toggle-grid" class="ghost active" type="button">网格</button></div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>加工产线数字孪生</h1><small>设备监测与工艺回放</small></div></div>
+        <div class="top-actions"><nav id="operator-modes" aria-label="运行模式"><button type="button" data-mode="demo" aria-pressed="true">离线演示</button><button type="button" data-mode="field" aria-pressed="false">现场实时</button><button type="button" data-mode="history" aria-pressed="false">历史回看</button></nav></div>
       </header>
-      <aside class="panel left-panel" aria-label="设备分组与传感器">
-        <section class="panel-section"><div class="section-label">设备视图</div><nav id="group-list" class="group-list" aria-label="组合线与设备专页"></nav></section>
+      <div class="device-navigation"><span>设备视图</span><nav id="group-list" class="group-list" aria-label="组合线与设备专页"></nav></div>
+      <aside class="panel left-panel" aria-label="现场画面与过程数据">
+        <section id="cut-history-chart" class="panel-section" hidden></section>
         <section class="panel-section operator-source">
           <div class="panel-heading"><h2>数据来源</h2><span class="state-badge" id="source-mode">离线演示</span></div>
           <p id="source-description">状态来自工艺演示，机构动作按模型计算。</p>
-          <div class="operator-demo-actions"><button id="work-play" class="ghost active" type="button" disabled>播放工作状态</button><button id="delay-example" class="ghost" type="button" disabled>查看五轴读码延迟</button></div>
+          <div class="operator-demo-actions"><button id="delay-example" class="ghost" type="button" disabled>查看五轴读码延迟</button></div>
           <details id="field-config"><summary>现场事件与记录文件</summary>
             <form id="field-form"><label for="field-url">只读事件流地址（SSE）</label><input type="url" id="field-url" required placeholder="https://…" autocomplete="off"><div><button class="ghost" type="submit">连接</button><button class="ghost" id="field-stop" type="button" disabled>断开</button></div></form>
             <label for="field-file">打开现场记录（JSON）</label><input id="field-file" type="file" accept=".json,application/json">
@@ -33,6 +33,7 @@
         <section class="panel-section" id="history-controls" aria-label="历史回看" hidden></section>
         <section id="camera-panel" class="panel-section" aria-labelledby="camera-heading">
           <div class="panel-heading"><h2 id="camera-heading">现场摄像头</h2><span id="camera-status" class="state-badge" role="status">未连接</span></div>
+          <div id="camera-preview" aria-label="摄像头预览"><span>等待画面</span></div>
           <form id="camera-form" autocomplete="off" novalidate>
             <label for="camera-url">摄像头地址</label>
             <input id="camera-url" type="url" placeholder="输入视频或图像流 URL" autocomplete="off" spellcheck="false" aria-describedby="camera-message" />
@@ -42,7 +43,6 @@
               <button class="ghost" id="camera-clear" type="button" disabled>清除</button>
             </div>
           </form>
-          <div id="camera-preview" aria-label="摄像头预览"><span>等待画面</span></div>
           <p id="camera-message" aria-live="polite">支持 HTTP(S) 视频、图像和 MJPEG。</p>
         </section>
         <section class="panel-section sensor-panel">
@@ -54,29 +54,53 @@
         </section>
         <section class="panel-section legend"><div class="section-label">模型标记</div><div><i class="dot verified"></i>CAD 来源模型</div><div><i class="dot reference"></i>替代 / 参考模型</div></section>
       </aside>
-      <main class="scene-stage">
+      <main class="stage-stack">
+       <section class="scene-stage" aria-label="三维工位监视">
+        <div class="scene-toolbar">
+          <div class="scene-heading"><h2 id="group-title">组合工艺线</h2><p id="group-description"></p></div>
+          <div class="scene-tools"><button id="reset-view" class="ghost" type="button">全景</button><button id="toggle-grid" class="ghost active" type="button">网格</button><div class="operator-demo-actions"><button id="work-play" class="ghost active" type="button" disabled>播放工作状态</button></div></div>
+        </div>
+        <div class="scene-window">
         <div id="viewport" class="viewport" aria-label="三维设备场景"></div>
-        <div class="scene-heading"><h2 id="group-title">组合工艺线</h2><p id="group-description"></p></div>
         <div id="selection-card" class="selection-card hidden"></div>
         <div class="viewport-note"><span id="scene-status" role="status">正在加载设备模型…</span><button id="retry-models" class="ghost" type="button" hidden>重试本视图模型</button><span class="interaction-hint">左键旋转 · 右键平移 · 指向设备滚轮缩放 · 双击聚焦</span></div>
+        </div>
+       </section>
+       <section id="line-work-order" aria-label="当前工件与工序进度"></section>
       </main>
       <aside class="panel right-panel" aria-label="设备状态与资产信息">
         <section class="panel-section" id="lathe-panel" aria-label="车床 PLC/CNC 模拟回放" hidden>
           <div class="panel-heading"><h2>车床 PLC / CNC</h2><span class="state-badge">模拟回放</span></div>
           <p id="lathe-operation">等待车床装配</p>
+          <div class="lathe-pass-heading">定位到本刀切削中点</div>
+          <div id="lathe-passes" role="group" aria-label="逐刀查看"></div>
+          <figure id="lathe-profile" hidden>
+            <figcaption>轴端纵剖 <output></output></figcaption>
+            <canvas role="img" aria-label="轴端纵剖面"></canvas>
+          </figure>
           <dl class="lathe-signals">
             <div><dt>主轴反馈</dt><dd id="lathe-rpm">—</dd></div>
             <div><dt>卡盘</dt><dd id="lathe-clamp">—</dd></div>
             <div><dt>X · 直径值</dt><dd id="lathe-x">—</dd></div>
             <div><dt>Z · 轴向</dt><dd id="lathe-z">—</dd></div>
             <div><dt>机门</dt><dd id="lathe-door">—</dd></div>
-            <div><dt>台阶已车长度</dt><dd id="lathe-cut">—</dd></div>
+            <div><dt>精车完成长度</dt><dd id="lathe-cut">—</dd></div>
             <div><dt>CNC 循环</dt><dd id="lathe-cycle">—</dd></div>
             <div><dt>本件回放时标</dt><dd id="lathe-time">—</dd></div>
           </dl>
           <div class="operator-demo-actions"><button class="ghost" type="button" id="lathe-replay">回放上料与车削</button><button class="ghost" type="button" id="lathe-closeup">机内特写</button></div>
           <a class="field-example" href="./examples/lathe-plc-cnc-points.csv" download>下载 PLC/CNC 点位表（CSV）</a>
           <a class="field-example" href="./models/lightweight/sources/automatic-turning-cell-source.zip" download>车床模型来源与许可</a>
+        </section>
+        <section class="panel-section" id="mill-detail" aria-label="铣削特写" hidden>
+          <div class="panel-heading"><h2>铣削特写</h2><span class="state-badge">模拟回放</span></div>
+          <button class="ghost" data-mill-stage="replay" type="button">回放切削特写</button>
+          <div class="mill-keyframes" aria-label="暂停观察工序">
+            <span>暂停观察</span>
+            <button class="ghost" data-mill-stage="approach" type="button">进刀</button>
+            <button class="ghost" data-mill-stage="cut" type="button">切削</button>
+            <button class="ghost" data-mill-stage="retract" type="button">退刀</button>
+          </div>
         </section>
         <section class="panel-section" id="operations-panel" aria-label="运行总览"></section>
         <section class="panel-section work-panel" aria-label="工作状态演示">
