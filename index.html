@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="数字孪生设备场景与传感器状态" />
     <title>数字孪生 · 设备总览</title>
-    <script type="module" crossorigin src="./assets/index-YdurAxIo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CDW_QHhN.css">
+    <script type="module" crossorigin src="./assets/index-bj07SSLH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BYXqKYUG.css">
   </head>
   <body>
     <div id="app" class="plant-console">
@@ -94,12 +94,27 @@
         </section>
         <section class="panel-section" id="mill-detail" aria-label="铣削特写" hidden>
           <div class="panel-heading"><h2>铣削特写</h2><span class="state-badge">模拟回放</span></div>
+          <p id="mill-sample-caption"></p>
+          <a id="mill-other-stock" class="field-example" href="?group=haas&amp;detail=shaft">查看 STOCK-07 台阶轴</a>
           <button class="ghost" data-mill-stage="replay" type="button">回放切削特写</button>
           <div class="mill-keyframes" aria-label="暂停观察工序">
             <span>暂停观察</span>
             <button class="ghost" data-mill-stage="approach" type="button">进刀</button>
             <button class="ghost" data-mill-stage="cut" type="button">切削</button>
-            <button class="ghost" data-mill-stage="retract" type="button">退刀</button>
+            <button class="ghost" data-mill-stage="finish" type="button">后段</button>
+            <button class="ghost" data-mill-stage="retract" type="button">退刀看槽</button>
+          </div>
+          <div id="mill-surface"></div>
+          <div id="mill-readout" hidden>
+            <p class="mill-stage-text"></p>
+            <dl class="lathe-signals">
+              <div><dt>主轴转速</dt><dd data-mill-value="rpm"></dd></div>
+              <div><dt>立铣刀</dt><dd data-mill-value="tool"></dd></div>
+              <div><dt>X / Z · 工件平面</dt><dd data-mill-value="plane"></dd></div>
+              <div><dt>Y · 表面法向</dt><dd data-mill-value="normal"></dd></div>
+              <div><dt>B · 摆角</dt><dd data-mill-value="b"></dd></div>
+              <div><dt>C · 转角</dt><dd data-mill-value="c"></dd></div>
+            </dl>
           </div>
         </section>
         <section class="panel-section" id="operations-panel" aria-label="运行总览"></section>
