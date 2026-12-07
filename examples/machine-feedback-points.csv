@@ -1,0 +1,81 @@
+﻿设备编号,设备名称,反馈点,含义,类型,单位,现场地址,现场标定
+cnc,数控车床,spindleRpm,主轴实际转速,number,r/min,待设备方提供,待实机核定
+cnc,数控车床,spindleAngleDeg,主轴编码器角度,number,°,待设备方提供,待实机核定
+cnc,数控车床,fixtureWorkpieceId,夹具内确认工件编号,string,,待设备方提供,待实机核定
+cnc,数控车床,cycleRunning,循环运行,boolean,,待设备方提供,待实机核定
+cnc,数控车床,feedHold,进给保持,boolean,,待设备方提供,待实机核定
+cnc,数控车床,alarm,报警,boolean,,待设备方提供,待实机核定
+cnc,数控车床,doorClosed,门关到位,boolean,,待设备方提供,待实机核定
+cnc,数控车床,doorOpen,门开到位,boolean,,待设备方提供,待实机核定
+cnc,数控车床,doorOpenFraction,门实际开度,number,0–1,待设备方提供,待实机核定
+cnc,数控车床,xMm,X 刀尖位置（直径制）,number,mm,待设备方提供,待实机核定
+cnc,数控车床,zMm,Z 刀尖位置（自由端为零）,number,mm,待设备方提供,待实机核定
+cnc,数控车床,chuckClamped,卡盘夹紧到位,boolean,,待设备方提供,待实机核定
+cnc,数控车床,chuckOpen,卡盘松开到位,boolean,,待设备方提供,待实机核定
+cnc,数控车床,jawClosedFraction,卡爪实际闭合度,number,0–1,待设备方提供,待实机核定
+haas,Haas 铣床,spindleRpm,主轴实际转速,number,r/min,待设备方提供,待实机核定
+haas,Haas 铣床,spindleAngleDeg,主轴编码器角度,number,°,待设备方提供,待实机核定
+haas,Haas 铣床,fixtureWorkpieceId,夹具内确认工件编号,string,,待设备方提供,待实机核定
+haas,Haas 铣床,cycleRunning,循环运行,boolean,,待设备方提供,待实机核定
+haas,Haas 铣床,feedHold,进给保持,boolean,,待设备方提供,待实机核定
+haas,Haas 铣床,alarm,报警,boolean,,待设备方提供,待实机核定
+haas,Haas 铣床,doorClosed,门关到位,boolean,,待设备方提供,待实机核定
+haas,Haas 铣床,doorOpen,门开到位,boolean,,待设备方提供,待实机核定
+haas,Haas 铣床,doorOpenFraction,门实际开度,number,0–1,待设备方提供,待实机核定
+haas,Haas 铣床,xMm,X 轴相对参考位,number,mm,待设备方提供,待实机核定
+haas,Haas 铣床,yMm,Y 轴相对参考位,number,mm,待设备方提供,待实机核定
+haas,Haas 铣床,zMm,Z 轴相对参考位,number,mm,待设备方提供,待实机核定
+haas,Haas 铣床,fixtureClamped,夹具夹紧到位,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,spindleRpm,主轴实际转速,number,r/min,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,spindleAngleDeg,主轴编码器角度,number,°,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,fixtureWorkpieceId,夹具内确认工件编号,string,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,cycleRunning,循环运行,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,feedHold,进给保持,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,alarm,报警,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,doorClosed,门关到位,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,doorOpen,门开到位,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,doorOpenFraction,门实际开度,number,0–1,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,xMm,X 轴相对参考位,number,mm,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,yMm,Y 轴相对参考位,number,mm,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,zMm,Z 轴相对参考位,number,mm,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,fixtureClamped,夹具夹紧到位,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,bDeg,B 轴倾角,number,°,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,cDeg,C 轴转角,number,°,待设备方提供,待实机核定
+cnc-arm,车床 AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定
+cnc-arm,车床 AUBO,j2Deg,J2 关节角,number,°,待设备方提供,待实机核定
+cnc-arm,车床 AUBO,j3Deg,J3 关节角,number,°,待设备方提供,待实机核定
+cnc-arm,车床 AUBO,j4Deg,J4 关节角,number,°,待设备方提供,待实机核定
+cnc-arm,车床 AUBO,j5Deg,J5 关节角,number,°,待设备方提供,待实机核定
+cnc-arm,车床 AUBO,j6Deg,J6 关节角,number,°,待设备方提供,待实机核定
+cnc-arm,车床 AUBO,gripperClosed,夹爪闭合到位,boolean,,待设备方提供,待实机核定
+haas-arm,Haas AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定
+haas-arm,Haas AUBO,j2Deg,J2 关节角,number,°,待设备方提供,待实机核定
+haas-arm,Haas AUBO,j3Deg,J3 关节角,number,°,待设备方提供,待实机核定
+haas-arm,Haas AUBO,j4Deg,J4 关节角,number,°,待设备方提供,待实机核定
+haas-arm,Haas AUBO,j5Deg,J5 关节角,number,°,待设备方提供,待实机核定
+haas-arm,Haas AUBO,j6Deg,J6 关节角,number,°,待设备方提供,待实机核定
+haas-arm,Haas AUBO,gripperClosed,夹爪闭合到位,boolean,,待设备方提供,待实机核定
+fiveAxis-arm,五轴 AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定
+fiveAxis-arm,五轴 AUBO,j2Deg,J2 关节角,number,°,待设备方提供,待实机核定
+fiveAxis-arm,五轴 AUBO,j3Deg,J3 关节角,number,°,待设备方提供,待实机核定
+fiveAxis-arm,五轴 AUBO,j4Deg,J4 关节角,number,°,待设备方提供,待实机核定
+fiveAxis-arm,五轴 AUBO,j5Deg,J5 关节角,number,°,待设备方提供,待实机核定
+fiveAxis-arm,五轴 AUBO,j6Deg,J6 关节角,number,°,待设备方提供,待实机核定
+fiveAxis-arm,五轴 AUBO,gripperClosed,夹爪闭合到位,boolean,,待设备方提供,待实机核定
+warehouse-arm,立库 AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定
+warehouse-arm,立库 AUBO,j2Deg,J2 关节角,number,°,待设备方提供,待实机核定
+warehouse-arm,立库 AUBO,j3Deg,J3 关节角,number,°,待设备方提供,待实机核定
+warehouse-arm,立库 AUBO,j4Deg,J4 关节角,number,°,待设备方提供,待实机核定
+warehouse-arm,立库 AUBO,j5Deg,J5 关节角,number,°,待设备方提供,待实机核定
+warehouse-arm,立库 AUBO,j6Deg,J6 关节角,number,°,待设备方提供,待实机核定
+warehouse-arm,立库 AUBO,gripperClosed,夹爪闭合到位,boolean,,待设备方提供,待实机核定
+ring,三道主环线,lane1PositionM,1 道累计位移,number,m,待设备方提供,待实机核定
+ring,三道主环线,lane1SpeedMps,1 道实测速度,number,m/s,待设备方提供,待实机核定
+ring,三道主环线,lane2PositionM,2 道累计位移,number,m,待设备方提供,待实机核定
+ring,三道主环线,lane2SpeedMps,2 道实测速度,number,m/s,待设备方提供,待实机核定
+ring,三道主环线,lane3PositionM,3 道累计位移,number,m,待设备方提供,待实机核定
+ring,三道主环线,lane3SpeedMps,3 道实测速度,number,m/s,待设备方提供,待实机核定
+warehouse,立库夹手,travelMm,横移,number,mm,待设备方提供,待实机核定
+warehouse,立库夹手,liftMm,提升,number,mm,待设备方提供,待实机核定
+warehouse,立库夹手,forkMm,货叉伸出,number,mm,待设备方提供,待实机核定
+warehouse,立库夹手,gripperClosed,夹手闭合到位,boolean,,待设备方提供,待实机核定

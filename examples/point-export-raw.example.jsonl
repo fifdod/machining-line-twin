@@ -1,0 +1,13 @@
+{"schema":"machine-point-export/v1","source":"simulated"}
+{"alias":"demo.barcode","sourceTime":"2026-01-01T00:00:00Z","quality":"good","value":"0007"}
+{"alias":"demo.spindle","sourceTime":"2026-01-01T00:00:00Z","quality":"good","value":0}
+{"alias":"demo.radial","sourceTime":"2026-01-01T00:00:00Z","quality":"good","value":54}
+{"alias":"demo.axial","sourceTime":"2026-01-01T00:00:00Z","quality":"good","value":0}
+{"alias":"demo.hold","sourceTime":"2026-01-01T00:00:00Z","quality":"good","value":0}
+{"alias":"demo.spindle","sourceTime":"2026-01-01T00:00:01Z","quality":"good","value":1000}
+{"alias":"demo.axial","sourceTime":"2026-01-01T00:00:01Z","quality":"good","value":"10000"}
+{"alias":"demo.hold","sourceTime":"2026-01-01T00:00:02Z","quality":"good","value":1}
+{"alias":"demo.spindle","sourceTime":"2026-01-01T00:00:02Z","quality":"good","value":5000}
+{"alias":"demo.axial","sourceTime":"2026-01-01T00:00:02Z","quality":"good","value":10000}
+{"alias":"demo.spindle","sourceTime":"2026-01-01T00:00:03Z","quality":"bad","value":null}
+{"alias":"demo.spindle","sourceTime":"2026-01-01T00:00:04Z","quality":"good","value":0}

@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="数字孪生设备场景与传感器状态" />
     <title>数字孪生 · 设备总览</title>
-    <script type="module" crossorigin src="./assets/index-vEBlllWv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BYXqKYUG.css">
+    <script type="module" crossorigin src="./assets/index-DWwtmoWA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DAuRaJLX.css">
   </head>
   <body>
     <div id="app" class="plant-console">
@@ -21,10 +21,14 @@
         <section class="panel-section operator-source">
           <div class="panel-heading"><h2>数据来源</h2><span class="state-badge" id="source-mode">离线演示</span></div>
           <p id="source-description">状态来自工艺演示，机构动作按模型计算。</p>
-          <div class="operator-demo-actions"><button id="delay-example" class="ghost" type="button" disabled>查看五轴读码延迟</button></div>
-          <details id="field-config"><summary>现场事件与记录文件</summary>
+          <div class="operator-demo-actions"><button id="feedback-example" class="ghost" type="button">回放模拟设备反馈</button><button id="delay-example" class="ghost" type="button" disabled>查看五轴读码延迟</button></div>
+          <details id="field-config"><summary>只读数据接入与记录文件</summary>
             <form id="field-form"><label for="field-url">只读事件流地址（SSE）</label><input type="url" id="field-url" required placeholder="https://…" autocomplete="off"><div><button class="ghost" type="submit">连接</button><button class="ghost" id="field-stop" type="button" disabled>断开</button></div></form>
-            <label for="field-file">打开现场记录（JSON）</label><input id="field-file" type="file" accept=".json,application/json">
+            <label for="field-file">打开设备反馈或工件事件（JSON）</label><input id="field-file" type="file" accept=".json,application/json">
+            <a class="field-example" href="./examples/machine-feedback-demo.json" download>下载设备反馈验收样例</a>
+            <a class="field-example" href="./examples/machine-feedback-points.csv" download>下载全线反馈点位表（CSV）</a>
+            <a class="field-example" href="./examples/machine-feedback-guide.md" download>下载点位约定与现场核对说明</a>
+            <a class="field-example" href="./examples/feedback-preflight-kit.zip" download>下载离线接入工具包（ZIP）</a>
             <a class="field-example" href="./examples/cnc-trace-check.json" download="数控工件-模拟采集验收.json">下载模拟验收记录</a>
             <button id="export-events" class="ghost" type="button" disabled>保存本次采集</button>
             <p id="field-message" role="status">尚未配置现场数据源。</p>
@@ -69,6 +73,13 @@
        <section id="line-work-order" aria-label="当前工件与工序进度"></section>
       </main>
       <aside class="panel right-panel" aria-label="设备状态与资产信息">
+        <section class="panel-section" id="feedback-panel" aria-label="设备反馈" hidden>
+          <div class="panel-heading"><h2>设备反馈</h2><span class="state-badge" id="feedback-source"></span></div>
+          <label for="feedback-device">查看设备点位</label><select id="feedback-device"></select>
+          <p id="feedback-summary"></p>
+          <dl id="feedback-values"></dl>
+          <button class="ghost" id="feedback-closeup" type="button" hidden>查看车床卡盘与刀架</button>
+        </section>
         <section class="panel-section" id="lathe-panel" aria-label="车床 PLC/CNC 模拟回放" hidden>
           <div class="panel-heading"><h2>车床 PLC / CNC</h2><span class="state-badge">模拟回放</span></div>
           <p id="lathe-operation">等待车床装配</p>

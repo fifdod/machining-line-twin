@@ -1,0 +1,53 @@
+{
+  "schema": "machine-feedback/v1",
+  "source": "simulated",
+  "samples": [
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1767225600000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "0007",
+        "spindleRpm": 0,
+        "xMm": 108,
+        "zMm": 10,
+        "feedHold": false
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1767225601000,
+      "quality": "good",
+      "values": {
+        "spindleRpm": 1000,
+        "zMm": 0
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1767225602000,
+      "quality": "good",
+      "values": {
+        "feedHold": true,
+        "spindleRpm": 5000,
+        "zMm": 0
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1767225603000,
+      "quality": "bad",
+      "values": {
+        "spindleRpm": null
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1767225604000,
+      "quality": "good",
+      "values": {
+        "spindleRpm": 0
+      }
+    }
+  ]
+}

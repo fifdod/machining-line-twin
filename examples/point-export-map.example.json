@@ -1,0 +1,11 @@
+{
+  "schema": "machine-point-map/v1",
+  "source": "simulated",
+  "points": [
+    {"alias":"demo.spindle", "address":"", "deviceId":"cnc", "field":"spindleRpm", "rawUnit":"r/min", "scale":1, "direction":1, "offset":0},
+    {"alias":"demo.radial", "address":"", "deviceId":"cnc", "field":"xMm", "rawUnit":"mm，半径", "scale":2, "direction":1, "offset":0},
+    {"alias":"demo.axial", "address":"", "deviceId":"cnc", "field":"zMm", "rawUnit":"µm", "scale":0.001, "direction":-1, "offset":10},
+    {"alias":"demo.hold", "address":"", "deviceId":"cnc", "field":"feedHold", "trueValue":1, "falseValue":0},
+    {"alias":"demo.barcode", "address":"", "deviceId":"cnc", "field":"fixtureWorkpieceId"}
+  ]
+}
