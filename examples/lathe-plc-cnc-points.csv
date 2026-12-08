@@ -6,6 +6,12 @@ CNC01,chuckOpen,动力卡盘松开到位,BOOL,布尔,三爪松开到位为1,PLC�
 CNC01,cycleRunning,数控循环运行,BOOL,布尔,门闭且卡盘夹紧后开始；停止确认后结束,CNC状态（模拟）,simulated,待设备方分配,区分切削循环和机器人上下料
 CNC01,spindleRpm,主轴实际转速,REAL,r/min,正向回放0至5000；含1000和5000的稳定段,CNC反馈（模拟）,simulated,待设备方分配,主轴/卡盘/工件同角速度
 CNC01,spindleStopped,主轴零速反馈,BOOL,布尔,模拟反馈转速降至0时为1,本回放由模拟转速派生,simulated,待核实零速反馈点,停转后才允许开门下料
+CNC01,cuttingSpeedMpm,切削速度设定 Vc,REAL,m/min,非负有限数值,CNC工艺设定（模拟）,simulated,待设备方分配,按刀尖处直径换算理论转速
+CNC01,feedMmPerRev,每转进给量设定 f,REAL,mm/rev,非负有限数值,CNC工艺设定（模拟）,simulated,待设备方分配,按转速换算轴向进给速度
+CNC01,depthOfCutMm,径向背吃刀量设定 ap,REAL,mm,径向单边切深,CNC工艺设定（模拟）,simulated,待设备方分配,本刀目标直径为刀前直径减去两倍切深
+CNC01,passEntryDiameterMm,当前刀次切前直径,REAL,mm,正数,程序及毛坯基准（模拟）,simulated,待设备方确认,作为外圆纵车尺寸基准
+CNC01,turningProgramId,已确认车削程序编号,STRING,标识,TURN-OD-120 为本例已知的外圆纵车程序,CNC程序状态（模拟）,simulated,待设备方分配,确认刀路方向与起止坐标
+CNC01,cuttingActive,纵车切削段执行中,BOOL,布尔,从 false 进入 true 表示本例刀次从端面开始,CNC程序段状态（模拟）,simulated,待设备方分配,区分工作进给与空行程
 CNC01,xMm,X轴刀尖实际位置（直径制）,REAL,mm,三刀切削直径108／96／90；刀间返回直径136；停车位520,CNC工件坐标反馈（模拟）,simulated,待设备方分配,刀架径向进给
 CNC01,zMm,Z轴刀尖实际位置,REAL,mm,自由端为0；向卡盘为负；台阶终点-55；停车位+130,CNC工件坐标反馈（模拟）,simulated,待设备方分配,刀架轴向进给
 CNC01,doorOpenFraction,门动画开度,REAL,比例,闭合0至完全打开1,模拟开合过程,simulated,场景派生字段,仅模拟连续开合；现场若仅有到位位则中间开度未知

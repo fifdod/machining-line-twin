@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="数字孪生设备场景与传感器状态" />
     <title>数字孪生 · 设备总览</title>
-    <script type="module" crossorigin src="./assets/index-DWwtmoWA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DAuRaJLX.css">
+    <script type="module" crossorigin src="./assets/index-OCmprTTN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C6yTVKjf.css">
   </head>
   <body>
     <div id="app" class="plant-console">
@@ -73,6 +73,35 @@
        <section id="line-work-order" aria-label="当前工件与工序进度"></section>
       </main>
       <aside class="panel right-panel" aria-label="设备状态与资产信息">
+        <section id="turning-panel" class="panel-section" aria-labelledby="turning-heading" hidden>
+          <div class="panel-heading"><h2 id="turning-heading">外圆纵车 · 切削三要素</h2><span class="state-badge" id="turning-source"></span></div>
+          <p id="turning-stage"></p>
+          <dl class="turning-factors">
+            <div><dt>切削速度 Vc</dt><dd id="turn-vc">—</dd><small>m/min</small></div>
+            <div><dt>每转进给 f</dt><dd id="turn-f">—</dd><small>mm/rev</small></div>
+            <div><dt>背吃刀量 ap</dt><dd id="turn-ap">—</dd><small>mm</small></div>
+          </dl>
+          <dl class="lathe-signals" id="turning-result">
+            <div><dt>主轴转速</dt><dd id="turn-rpm">—</dd></div>
+            <div><dt>纵切进给（计算）</dt><dd id="turn-feed">—</dd></div>
+            <div><dt>X · 直径坐标</dt><dd id="turn-x">—</dd></div>
+            <div><dt>Z · 轴向坐标</dt><dd id="turn-z">—</dd></div>
+            <div><dt>模型最小外径</dt><dd id="turn-diameter">—</dd></div>
+            <div><dt>模型已去除</dt><dd id="turn-volume">—</dd></div>
+          </dl>
+          <p id="turning-basis"></p>
+          <p><a href="?group=cnc&amp;feedback=cutting">查看加工中途变速、保持及恢复的采样回放</a></p>
+          <form id="turning-form">
+            <details><summary>设置三刀加工参数</summary>
+              <table><caption>Ø120 mm 毛坯 · 从端面纵车 55 mm</caption>
+                <thead><tr><th scope="col">刀次</th><th scope="col">Vc<br>m/min</th><th scope="col">f<br>mm/rev</th><th scope="col">ap<br>mm</th></tr></thead>
+                <tbody></tbody></table>
+            </details>
+            <div class="turning-actions"><button class="ghost active" type="submit">按参数重新回放</button><button class="ghost" type="button" id="turn-toggle" hidden>继续播放</button></div>
+            <p id="turning-error" role="alert" hidden></p>
+          </form>
+          <div class="turning-jumps" role="group" aria-label="定位车削工序"><span>定位</span><button class="ghost" data-turn-pass="0">粗车</button><button class="ghost" data-turn-pass="1">半精车</button><button class="ghost" data-turn-pass="2">精车</button><button class="ghost" data-turn-pass="end">成品</button></div>
+        </section>
         <section class="panel-section" id="feedback-panel" aria-label="设备反馈" hidden>
           <div class="panel-heading"><h2>设备反馈</h2><span class="state-badge" id="feedback-source"></span></div>
           <label for="feedback-device">查看设备点位</label><select id="feedback-device"></select>

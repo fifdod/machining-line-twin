@@ -1,0 +1,258 @@
+{
+  "schema": "machine-feedback/v1",
+  "source": "simulated",
+  "samples": [
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083200000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": false,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.2,
+        "cuttingSpeedMpm": 160
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083200500,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.2,
+        "cuttingSpeedMpm": 160
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083201000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.2,
+        "cuttingSpeedMpm": 160
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083201500,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.2,
+        "cuttingSpeedMpm": 240
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083202000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083202500,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083203000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": true,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083203500,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": true,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083204000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240,
+        "spindleRpm": 0
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083204500,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240,
+        "spindleRpm": 600
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083205000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": true,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240,
+        "spindleRpm": 600
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083205500,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "PARAM-01",
+        "turningProgramId": "TURN-OD-120",
+        "chuckClamped": true,
+        "doorClosed": true,
+        "cycleRunning": true,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": false,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240,
+        "spindleRpm": 0
+      }
+    },
+    {
+      "deviceId": "cnc",
+      "sourceTime": 1796083206000,
+      "quality": "good",
+      "values": {
+        "fixtureWorkpieceId": "",
+        "turningProgramId": "",
+        "chuckClamped": false,
+        "doorClosed": false,
+        "cycleRunning": false,
+        "feedHold": false,
+        "alarm": false,
+        "cuttingActive": false,
+        "passEntryDiameterMm": 120,
+        "depthOfCutMm": 4,
+        "feedMmPerRev": 0.3,
+        "cuttingSpeedMpm": 240,
+        "spindleRpm": 0
+      }
+    }
+  ]
+}

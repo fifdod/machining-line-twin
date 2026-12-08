@@ -10,6 +10,12 @@ cnc,数控车床,doorOpen,门开到位,boolean,,待设备方提供,待实机核�
 cnc,数控车床,doorOpenFraction,门实际开度,number,0–1,待设备方提供,待实机核定
 cnc,数控车床,xMm,X 刀尖位置（直径制）,number,mm,待设备方提供,待实机核定
 cnc,数控车床,zMm,Z 刀尖位置（自由端为零）,number,mm,待设备方提供,待实机核定
+cnc,数控车床,cuttingSpeedMpm,切削速度设定 Vc,number,m/min,待设备方提供,待实机核定
+cnc,数控车床,feedMmPerRev,每转进给设定 f,number,mm/rev,待设备方提供,待实机核定
+cnc,数控车床,depthOfCutMm,径向背吃刀量设定 ap,number,mm,待设备方提供,待实机核定
+cnc,数控车床,passEntryDiameterMm,本刀加工前直径,number,mm,待设备方提供,待实机核定
+cnc,数控车床,cuttingActive,纵车切削程序段执行中,boolean,,待设备方提供,待实机核定
+cnc,数控车床,turningProgramId,已确认车削程序编号,string,,待设备方提供,待实机核定
 cnc,数控车床,chuckClamped,卡盘夹紧到位,boolean,,待设备方提供,待实机核定
 cnc,数控车床,chuckOpen,卡盘松开到位,boolean,,待设备方提供,待实机核定
 cnc,数控车床,jawClosedFraction,卡爪实际闭合度,number,0–1,待设备方提供,待实机核定
