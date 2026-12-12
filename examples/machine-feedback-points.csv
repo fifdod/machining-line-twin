@@ -32,6 +32,12 @@ haas,Haas 铣床,xMm,X 轴相对参考位,number,mm,待设备方提供,待实机
 haas,Haas 铣床,yMm,Y 轴相对参考位,number,mm,待设备方提供,待实机核定
 haas,Haas 铣床,zMm,Z 轴相对参考位,number,mm,待设备方提供,待实机核定
 haas,Haas 铣床,fixtureClamped,夹具夹紧到位,boolean,,待设备方提供,待实机核定
+haas,Haas 铣床,millingProgramId,已确认铣削程序编号,string,,待设备方提供,待实机核定
+haas,Haas 铣床,toolKind,刀具类型,string,,待设备方提供,待实机核定
+haas,Haas 铣床,feedMmMin,工件平面刀尖进给,number,mm/min,待设备方提供,待实机核定
+haas,Haas 铣床,programDepthMm,刀尖切深设定,number,mm,待设备方提供,待实机核定
+haas,Haas 铣床,cuttingActive,铣削程序段执行中,boolean,,待设备方提供,待实机核定
+haas,Haas 铣床,toolDiameterMm,当前平底铣刀直径,number,mm,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,spindleRpm,主轴实际转速,number,r/min,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,spindleAngleDeg,主轴编码器角度,number,°,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,fixtureWorkpieceId,夹具内确认工件编号,string,,待设备方提供,待实机核定
@@ -45,6 +51,12 @@ fiveAxis,五轴加工中心,xMm,X 轴相对参考位,number,mm,待设备方提�
 fiveAxis,五轴加工中心,yMm,Y 轴相对参考位,number,mm,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,zMm,Z 轴相对参考位,number,mm,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,fixtureClamped,夹具夹紧到位,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,millingProgramId,已确认铣削程序编号,string,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,toolKind,刀具类型,string,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,feedMmMin,工件平面刀尖进给,number,mm/min,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,programDepthMm,刀尖切深设定,number,mm,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,cuttingActive,铣削程序段执行中,boolean,,待设备方提供,待实机核定
+fiveAxis,五轴加工中心,toolDiameterMm,当前平底铣刀直径,number,mm,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,bDeg,B 轴倾角,number,°,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,cDeg,C 轴转角,number,°,待设备方提供,待实机核定
 cnc-arm,车床 AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定

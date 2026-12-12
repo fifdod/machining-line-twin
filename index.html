@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="数字孪生设备场景与传感器状态" />
     <title>数字孪生 · 设备总览</title>
-    <script type="module" crossorigin src="./assets/index-OCmprTTN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C6yTVKjf.css">
+    <script type="module" crossorigin src="./assets/index-Bb1el3lr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-HEY7gojN.css">
   </head>
   <body>
     <div id="app" class="plant-console">
@@ -15,7 +15,20 @@
         <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>加工产线数字孪生</h1><small>设备监测与工艺回放</small></div></div>
         <div class="top-actions"><nav id="operator-modes" aria-label="运行模式"><button type="button" data-mode="demo" aria-pressed="true">离线演示</button><button type="button" data-mode="field" aria-pressed="false">现场实时</button><button type="button" data-mode="history" aria-pressed="false">历史回看</button></nav></div>
       </header>
-      <div class="device-navigation"><span>设备视图</span><nav id="group-list" class="group-list" aria-label="组合线与设备专页"></nav></div>
+      <div class="device-navigation">
+        <span>设备视图</span><nav id="group-list" class="group-list" aria-label="组合线与设备专页"></nav>
+        <details class="review-menu">
+          <summary>模拟回放</summary>
+          <nav aria-label="模拟回放">
+            <a href="?group=cnc&amp;turning=conditions">车床 · 调节切削三要素</a>
+            <a href="?group=cnc&amp;feedback=cutting">车床 · 变速与进给保持</a>
+            <a href="?group=cnc&amp;feedback=stops">车床 · 报警与断线恢复</a>
+            <a href="?group=haas&amp;feedback=milling">Haas · 台阶轴铣削</a>
+            <a href="?group=five-axis&amp;feedback=milling">五轴 · 联动铣削</a>
+            <a href="?group=integrated&amp;feedback=example">整线 · 设备点位回放</a>
+          </nav>
+        </details>
+      </div>
       <aside class="panel left-panel" aria-label="现场画面与过程数据">
         <section id="cut-history-chart" class="panel-section" hidden></section>
         <section class="panel-section operator-source">
@@ -23,9 +36,12 @@
           <p id="source-description">状态来自工艺演示，机构动作按模型计算。</p>
           <div class="operator-demo-actions"><button id="feedback-example" class="ghost" type="button">回放模拟设备反馈</button><button id="delay-example" class="ghost" type="button" disabled>查看五轴读码延迟</button></div>
           <details id="field-config"><summary>只读数据接入与记录文件</summary>
+            <p>连接后，接收的点位和工件事件分段保存在此浏览器。地址、摄像头和导入文件不归档。</p>
             <form id="field-form"><label for="field-url">只读事件流地址（SSE）</label><input type="url" id="field-url" required placeholder="https://…" autocomplete="off"><div><button class="ghost" type="submit">连接</button><button class="ghost" id="field-stop" type="button" disabled>断开</button></div></form>
             <label for="field-file">打开设备反馈或工件事件（JSON）</label><input id="field-file" type="file" accept=".json,application/json">
             <a class="field-example" href="./examples/machine-feedback-demo.json" download>下载设备反馈验收样例</a>
+            <a class="field-example" href="./examples/milling-feedback.json" download>下载 STOCK-07 车铣模拟点位</a>
+            <a class="field-example" href="./examples/cnc-feedback-stops.json" download>下载车床报警与恢复样例</a>
             <a class="field-example" href="./examples/machine-feedback-points.csv" download>下载全线反馈点位表（CSV）</a>
             <a class="field-example" href="./examples/machine-feedback-guide.md" download>下载点位约定与现场核对说明</a>
             <a class="field-example" href="./examples/feedback-preflight-kit.zip" download>下载离线接入工具包（ZIP）</a>
@@ -33,6 +49,29 @@
             <button id="export-events" class="ghost" type="button" disabled>保存本次采集</button>
             <p id="field-message" role="status">尚未配置现场数据源。</p>
           </details>
+          <details id="recordings">
+              <summary>本机采集记录</summary>
+              <select id="recording-block" aria-label="本机采集分段"></select>
+              <div class="recording-actions">
+                <button id="recording-open" class="ghost" type="button">回看选段</button>
+                <button id="recording-save" class="ghost" type="button">导出至此段</button>
+                <button id="recording-newer" class="ghost" type="button">最新记录</button>
+                <button id="recording-older" class="ghost" type="button">较早记录</button>
+              </div>
+              <p id="recording-state" role="status"></p>
+          </details>
+        </section>
+        <section class="panel-section" id="stop-review" hidden>
+          <div class="panel-heading"><h2>异常与恢复</h2><span class="state-badge">模拟点位</span></div>
+          <div class="recording-actions">
+            <button class="ghost" data-stop-at="1200">切削中</button>
+            <button class="ghost" data-stop-at="2500">报警停车</button>
+            <button class="ghost" data-stop-at="4000">开门待核</button>
+            <button class="ghost" data-stop-at="6250">反馈中断</button>
+            <button class="ghost" data-stop-at="7000">重连待机</button>
+            <button class="ghost" data-stop-at="9900">恢复切削</button>
+          </div>
+          <p>工艺事件停留在加工中。对照设备反馈，查看主轴、进给和累计去料的变化。</p>
         </section>
         <section class="panel-section" id="history-controls" aria-label="历史回看" hidden></section>
         <section id="camera-panel" class="panel-section" aria-labelledby="camera-heading">
@@ -66,6 +105,7 @@
         </div>
         <div class="scene-window">
         <div id="viewport" class="viewport" aria-label="三维设备场景"></div>
+        <button id="scene-alert" type="button" hidden></button>
         <div id="selection-card" class="selection-card hidden"></div>
         <div class="viewport-note"><span id="scene-status" role="status">正在加载设备模型…</span><button id="retry-models" class="ghost" type="button" hidden>重试本视图模型</button><span class="interaction-hint">左键旋转 · 右键平移 · 指向设备滚轮缩放 · 双击聚焦</span></div>
         </div>
@@ -136,6 +176,31 @@
           <div class="panel-heading"><h2>铣削特写</h2><span class="state-badge">模拟回放</span></div>
           <p id="mill-sample-caption"></p>
           <a id="mill-other-stock" class="field-example" href="?group=haas&amp;detail=shaft">查看 STOCK-07 台阶轴</a>
+          <a id="mill-feedback-link" class="field-example" href="?group=haas&amp;feedback=milling">按模拟点位查看台阶轴铣削</a>
+          <div class="mill-keyframes" id="mill-feedback-frames" hidden>
+            <span>模拟采集</span>
+            <button type="button" class="ghost" data-mill-seek="entry">进刀</button>
+            <button type="button" class="ghost" data-mill-seek="hold">保持</button>
+            <button type="button" class="ghost" data-mill-seek="resume">恢复</button>
+            <button type="button" class="ghost" data-mill-seek="end">退刀</button>
+          </div>
+          <div id="mill-trial" hidden>
+            <button type="button" class="ghost active" id="mill-play">播放本工序</button>
+            <details>
+              <summary>调节模拟铣削参数</summary>
+              <form id="mill-conditions">
+                <label>主轴转速 n (r/min)<input name="rpm" type="number" min="1200" max="4800" step="1" required></label>
+                <label>每齿进给 fz (mm/齿)<input name="fz" type="number" min="0.015" max="0.045" step="any" required></label>
+                <label>刀尖切深 ap (mm)<input name="ap" type="number" min="0.1" max="0.5" step="any" required></label>
+                <button class="ghost active" type="submit">重新计算</button>
+                <button type="button" class="ghost" id="mill-defaults">恢复默认</button>
+              </form>
+              <p>仅重算本条模拟刀路。倾斜加工时，刀刃最深处与刀尖设定深度不同。</p>
+              <p id="mill-error" role="alert"></p>
+            </details>
+            <output id="mill-program"></output>
+          </div>
+          <button id="mill-feedback-closeup" class="ghost" type="button" hidden>聚焦铣削区</button>
           <button class="ghost" data-mill-stage="replay" type="button">回放切削特写</button>
           <div class="mill-keyframes" aria-label="暂停观察工序">
             <span>暂停观察</span>
@@ -147,9 +212,12 @@
           <div id="mill-surface"></div>
           <div id="mill-readout" hidden>
             <p class="mill-stage-text"></p>
+            <p id="mill-removal" hidden></p>
             <dl class="lathe-signals">
               <div><dt>主轴转速</dt><dd data-mill-value="rpm"></dd></div>
               <div><dt>立铣刀</dt><dd data-mill-value="tool"></dd></div>
+              <div hidden><dt>平面进给</dt><dd data-mill-value="feed"></dd></div>
+              <div hidden><dt>刀尖切深设定</dt><dd data-mill-value="ap"></dd></div>
               <div><dt>X / Z · 工件平面</dt><dd data-mill-value="plane"></dd></div>
               <div><dt>Y · 表面法向</dt><dd data-mill-value="normal"></dd></div>
               <div><dt>B · 摆角</dt><dd data-mill-value="b"></dd></div>
