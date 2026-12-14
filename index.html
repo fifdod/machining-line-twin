@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="数字孪生设备场景与传感器状态" />
     <title>数字孪生 · 设备总览</title>
-    <script type="module" crossorigin src="./assets/index-COQ72mE1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-HEY7gojN.css">
+    <script type="module" crossorigin src="./assets/index-D123SH5e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CFAa2vFo.css">
   </head>
   <body>
     <div id="app" class="plant-console">
@@ -23,13 +23,22 @@
             <a href="?group=cnc&amp;turning=conditions">车床 · 调节切削三要素</a>
             <a href="?group=cnc&amp;feedback=cutting">车床 · 变速与进给保持</a>
             <a href="?group=cnc&amp;feedback=stops">车床 · 报警与断线恢复</a>
-            <a href="?group=haas&amp;feedback=milling">Haas · 台阶轴铣削</a>
+            <a href="?group=haas&amp;feedback=milling">三轴 · 台阶轴铣削</a>
             <a href="?group=five-axis&amp;feedback=milling">五轴 · 联动铣削</a>
+            <a href="?group=warehouse&amp;motion=withdraw">立库 · 取件与交接</a>
+            <a href="?group=brt&amp;motion=inspect">四轴 · 随动终检</a>
             <a href="?group=integrated&amp;feedback=example">整线 · 设备点位回放</a>
           </nav>
         </details>
       </div>
       <aside class="panel left-panel" aria-label="现场画面与过程数据">
+        <section id="mechanism-panel" class="panel-section" aria-label="机构与动作" hidden>
+          <div class="panel-heading"><h2>机构与动作</h2><a id="motion-source" href="./models/lightweight/sources/automatic-cells-source.zip" download>装配源文件 ↓</a></div>
+          <div id="motion-chain"></div>
+          <div id="motion-actions"></div>
+          <div id="motion-reading"></div>
+          <button id="motion-optic" type="button" class="ghost" hidden>放大探头与工件</button>
+        </section>
         <section id="cut-history-chart" class="panel-section" hidden></section>
         <section class="panel-section operator-source">
           <div class="panel-heading"><h2>数据来源</h2><span class="state-badge" id="source-mode">离线演示</span></div>
@@ -236,7 +245,7 @@
           </div>
           <div id="machine-views" class="machine-views hidden" aria-label="工作特写">
             <button class="ghost" data-view-group="integrated" data-work-view="cnc" type="button">数控车床</button>
-            <button class="ghost" data-view-group="integrated" data-work-view="haas" type="button">Haas 铣床</button>
+            <button class="ghost" data-view-group="integrated" data-work-view="haas" type="button">三轴铣床</button>
             <button class="ghost" data-view-group="integrated" data-work-view="five-axis" type="button">五轴加工中心</button>
             <button class="ghost" data-view-group="integrated" data-work-view="brt" type="button">四轴机器人</button>
             <button class="ghost" data-view-group="integrated" data-work-view="warehouse" type="button">立库</button>
@@ -252,7 +261,7 @@
           <p id="combined-location"></p>
           <div class="combined-actions"><button id="combined-play" type="button">开始组合流程</button><button id="combined-recover" type="button" hidden>恢复当前步骤</button></div>
           <ol id="combined-trace"></ol>
-          <small id="combined-note">台阶轴按工艺卡加工，沿回程带以待检状态回原库位。板件沿用双孔终检演示。</small>
+          <small id="combined-note">回程带上四轴随动扫描台阶轴或双孔板。合格件回原库位，超差件停留在终检位。</small>
         </section>
         <section id="production-stock" class="panel-section production-stock" aria-label="工件与库位">
           <div class="panel-heading"><h2>工件与库位</h2><span class="state-badge">演示库存</span></div>
@@ -275,7 +284,7 @@
         </section>
         <section id="process-panel" class="panel-section" aria-label="加工与检测工艺卡" hidden>
           <div class="panel-heading"><h2>工艺卡</h2><span class="batch-tag">离线模型</span></div>
-          <select id="process-station" aria-label="加工工位"><option value="cnc">左一 · 自动车床</option><option value="haas">左二 · Haas VF-3/SS</option><option value="five-axis">左三 · 五轴加工平台</option></select>
+          <select id="process-station" aria-label="加工工位"><option value="cnc">左一 · 自动车床</option><option value="haas">左二 · 三轴铣床</option><option value="five-axis">左三 · 五轴加工平台</option></select>
           <select id="process-sample" aria-label="双孔工件样件" hidden><option value="nominal">标准孔距样件</option><option value="offset">右孔偏移样件</option></select>
           <p id="process-id"></p><strong id="process-operation"></strong><p id="process-datum"></p>
           <table id="process-measurements"><thead><tr><th>项目</th><th>目标</th><th>模型值</th></tr></thead><tbody></tbody></table>

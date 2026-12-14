@@ -19,25 +19,25 @@ cnc,数控车床,turningProgramId,已确认车削程序编号,string,,待设备�
 cnc,数控车床,chuckClamped,卡盘夹紧到位,boolean,,待设备方提供,待实机核定
 cnc,数控车床,chuckOpen,卡盘松开到位,boolean,,待设备方提供,待实机核定
 cnc,数控车床,jawClosedFraction,卡爪实际闭合度,number,0–1,待设备方提供,待实机核定
-haas,Haas 铣床,spindleRpm,主轴实际转速,number,r/min,待设备方提供,待实机核定
-haas,Haas 铣床,spindleAngleDeg,主轴编码器角度,number,°,待设备方提供,待实机核定
-haas,Haas 铣床,fixtureWorkpieceId,夹具内确认工件编号,string,,待设备方提供,待实机核定
-haas,Haas 铣床,cycleRunning,循环运行,boolean,,待设备方提供,待实机核定
-haas,Haas 铣床,feedHold,进给保持,boolean,,待设备方提供,待实机核定
-haas,Haas 铣床,alarm,报警,boolean,,待设备方提供,待实机核定
-haas,Haas 铣床,doorClosed,门关到位,boolean,,待设备方提供,待实机核定
-haas,Haas 铣床,doorOpen,门开到位,boolean,,待设备方提供,待实机核定
-haas,Haas 铣床,doorOpenFraction,门实际开度,number,0–1,待设备方提供,待实机核定
-haas,Haas 铣床,xMm,X 轴相对参考位,number,mm,待设备方提供,待实机核定
-haas,Haas 铣床,yMm,Y 轴相对参考位,number,mm,待设备方提供,待实机核定
-haas,Haas 铣床,zMm,Z 轴相对参考位,number,mm,待设备方提供,待实机核定
-haas,Haas 铣床,fixtureClamped,夹具夹紧到位,boolean,,待设备方提供,待实机核定
-haas,Haas 铣床,millingProgramId,已确认铣削程序编号,string,,待设备方提供,待实机核定
-haas,Haas 铣床,toolKind,刀具类型,string,,待设备方提供,待实机核定
-haas,Haas 铣床,feedMmMin,工件平面刀尖进给,number,mm/min,待设备方提供,待实机核定
-haas,Haas 铣床,programDepthMm,刀尖切深设定,number,mm,待设备方提供,待实机核定
-haas,Haas 铣床,cuttingActive,铣削程序段执行中,boolean,,待设备方提供,待实机核定
-haas,Haas 铣床,toolDiameterMm,当前平底铣刀直径,number,mm,待设备方提供,待实机核定
+haas,三轴铣床,spindleRpm,主轴实际转速,number,r/min,待设备方提供,待实机核定
+haas,三轴铣床,spindleAngleDeg,主轴编码器角度,number,°,待设备方提供,待实机核定
+haas,三轴铣床,fixtureWorkpieceId,夹具内确认工件编号,string,,待设备方提供,待实机核定
+haas,三轴铣床,cycleRunning,循环运行,boolean,,待设备方提供,待实机核定
+haas,三轴铣床,feedHold,进给保持,boolean,,待设备方提供,待实机核定
+haas,三轴铣床,alarm,报警,boolean,,待设备方提供,待实机核定
+haas,三轴铣床,doorClosed,门关到位,boolean,,待设备方提供,待实机核定
+haas,三轴铣床,doorOpen,门开到位,boolean,,待设备方提供,待实机核定
+haas,三轴铣床,doorOpenFraction,门实际开度,number,0–1,待设备方提供,待实机核定
+haas,三轴铣床,xMm,X 轴相对参考位,number,mm,待设备方提供,待实机核定
+haas,三轴铣床,yMm,Y 轴相对参考位,number,mm,待设备方提供,待实机核定
+haas,三轴铣床,zMm,Z 轴相对参考位,number,mm,待设备方提供,待实机核定
+haas,三轴铣床,fixtureClamped,夹具夹紧到位,boolean,,待设备方提供,待实机核定
+haas,三轴铣床,millingProgramId,已确认铣削程序编号,string,,待设备方提供,待实机核定
+haas,三轴铣床,toolKind,刀具类型,string,,待设备方提供,待实机核定
+haas,三轴铣床,feedMmMin,工件平面刀尖进给,number,mm/min,待设备方提供,待实机核定
+haas,三轴铣床,programDepthMm,刀尖切深设定,number,mm,待设备方提供,待实机核定
+haas,三轴铣床,cuttingActive,铣削程序段执行中,boolean,,待设备方提供,待实机核定
+haas,三轴铣床,toolDiameterMm,当前平底铣刀直径,number,mm,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,spindleRpm,主轴实际转速,number,r/min,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,spindleAngleDeg,主轴编码器角度,number,°,待设备方提供,待实机核定
 fiveAxis,五轴加工中心,fixtureWorkpieceId,夹具内确认工件编号,string,,待设备方提供,待实机核定
@@ -66,13 +66,13 @@ cnc-arm,车床 AUBO,j4Deg,J4 关节角,number,°,待设备方提供,待实机核
 cnc-arm,车床 AUBO,j5Deg,J5 关节角,number,°,待设备方提供,待实机核定
 cnc-arm,车床 AUBO,j6Deg,J6 关节角,number,°,待设备方提供,待实机核定
 cnc-arm,车床 AUBO,gripperClosed,夹爪闭合到位,boolean,,待设备方提供,待实机核定
-haas-arm,Haas AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定
-haas-arm,Haas AUBO,j2Deg,J2 关节角,number,°,待设备方提供,待实机核定
-haas-arm,Haas AUBO,j3Deg,J3 关节角,number,°,待设备方提供,待实机核定
-haas-arm,Haas AUBO,j4Deg,J4 关节角,number,°,待设备方提供,待实机核定
-haas-arm,Haas AUBO,j5Deg,J5 关节角,number,°,待设备方提供,待实机核定
-haas-arm,Haas AUBO,j6Deg,J6 关节角,number,°,待设备方提供,待实机核定
-haas-arm,Haas AUBO,gripperClosed,夹爪闭合到位,boolean,,待设备方提供,待实机核定
+haas-arm,三轴 AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定
+haas-arm,三轴 AUBO,j2Deg,J2 关节角,number,°,待设备方提供,待实机核定
+haas-arm,三轴 AUBO,j3Deg,J3 关节角,number,°,待设备方提供,待实机核定
+haas-arm,三轴 AUBO,j4Deg,J4 关节角,number,°,待设备方提供,待实机核定
+haas-arm,三轴 AUBO,j5Deg,J5 关节角,number,°,待设备方提供,待实机核定
+haas-arm,三轴 AUBO,j6Deg,J6 关节角,number,°,待设备方提供,待实机核定
+haas-arm,三轴 AUBO,gripperClosed,夹爪闭合到位,boolean,,待设备方提供,待实机核定
 fiveAxis-arm,五轴 AUBO,j1Deg,J1 关节角,number,°,待设备方提供,待实机核定
 fiveAxis-arm,五轴 AUBO,j2Deg,J2 关节角,number,°,待设备方提供,待实机核定
 fiveAxis-arm,五轴 AUBO,j3Deg,J3 关节角,number,°,待设备方提供,待实机核定
